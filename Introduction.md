@@ -84,11 +84,11 @@ of the application. Return value of expected type - this is a callback point in 
 which we expect to finish at some point in time with predefined result - message. So, callback point, is nothing else than identity of the message, which should be routed
 back to initiator of the flow.
 
+![Callback](https://cdn.rawgit.com/iiwaasnet/kino/master/img/Callback.png)
+
 In nutshell, caller sends initial flow message via MessageHub into **kino** network and defines a callback point. Dozens of new messages may be created during this flow,
 traveling over different nodes, but as soon as somewhere someone creates a message with the identity, defined in the callback, this message will be immediately routed
 back to the caller. Voila, you've got your return value!
-
-![Callback](https://cdn.rawgit.com/iiwaasnet/kino/master/img/Callback.png)
 
 
 ## Example
