@@ -66,7 +66,7 @@ Every other message, which will be created during the flow, will automatically g
 Accessing the payload
 ---------------------------------------
 
-In most cases you can simple call *GetPayload<T>()*  method of the message instance:
+In most cases you can simple call *GetPayload()*  method of the message instance:
 
 ```csharp
 MyMessage payload = message.GetPayload<MyMessage>();
