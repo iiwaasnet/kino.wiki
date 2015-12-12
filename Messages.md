@@ -63,7 +63,7 @@ IMessage message = Message.CreateFlowStartMessage(new MyMessage());
 ```
 Every other message, which will be created during the flow, will automatically get the same CorrelationId assigned. This is the responsibility of the framework.
 
-Getting the payload
+Accessing the payload
 ---------------------------------------
 
 In most cases you can simple call *GetPayload<T>()*  method of the message instance:
