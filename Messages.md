@@ -1,5 +1,6 @@
-Payload
+Declaration
 --------------------------------
+
 Payload in **kino** is transferred wrapped into a message. Declaring a message actually means creating a class derived from *Payload*:
 ```csharp
  
@@ -44,3 +45,19 @@ public abstract class Payload : IPayload
         => messageSerializer.Serialize(this);
 }
 ```
+
+Distribution pattern
+------------------------------------------
+
+Messages can be sent as unicast or broadcast. In first case, message is forwarded only to the first found actor, which is able to process it.
+In case of broadcasting, message is sent to all actors, registered within the network:
+
+```csharp
+Message.Create(new MyMessage(), DistributionPattern.Broadcast);
+```
+If message is created as the first (start) message of the *flow*, a new unique **CorrelationId** will be assigned to it:
+
+```csharp
+Message.CreateFlowStartMessage(new MyMessage());
+```
+Every other message, which will be created during the flow, will automatically get the same CorrelationId assigned. This is the responsibility of the framework.
