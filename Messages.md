@@ -1,5 +1,5 @@
-Messages
-
+Payload
+--------------------------------
 Payload in **kino** is transferred wrapped into a message. Declaring a message actually means creating a class derived from *Payload*:
 ```csharp
  
