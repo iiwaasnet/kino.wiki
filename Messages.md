@@ -53,11 +53,32 @@ Messages can be sent as unicast or broadcast. In first case, message is forwarde
 In case of broadcasting, message is sent to all actors, registered within the network:
 
 ```csharp
-Message.Create(new MyMessage(), DistributionPattern.Broadcast);
+IPayload payload = new MyMessage();
+IMessage message = Message.Create(payload, DistributionPattern.Broadcast);
 ```
 If message is created as the first (start) message of the *flow*, a new unique **CorrelationId** will be assigned to it:
 
 ```csharp
-Message.CreateFlowStartMessage(new MyMessage());
+IMessage message = Message.CreateFlowStartMessage(new MyMessage());
 ```
 Every other message, which will be created during the flow, will automatically get the same CorrelationId assigned. This is the responsibility of the framework.
+
+Getting the payload
+---------------------------------------
+
+In most cases you can simple call *GetPayload<T>()*  method of the message instance:
+
+```csharp
+MyMessage payload = message.GetPayload<MyMessage>();
+```
+Or, if you are not sure about exact message type you received, you can check it first comparing Identity and Version properties:
+
+```csharp
+MessageIdentifier messageIdentifier = MessageIdentifier.Create<MyMessage>();
+if(Unsafe.Equals(messageIdentifier.Identity, message.Identity 
+    && Unsafe.Equals(messageIdentifier.Version, messageVersion)))
+{
+    MyMessage payload = message.GetPayload<MyMessage>();
+}
+
+```
