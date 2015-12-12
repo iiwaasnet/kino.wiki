@@ -88,3 +88,6 @@ back to initiator of the flow.
 
 In nutshell, caller sends initial flow message via MessageHub into **kino** network and defines a callback point. Dozens of new messages may be created during this flow,
 traveling over different nodes, but as soon as somewhere someone creates a message with the identity, defined in the callback, this message will be immediately routed back to the caller. Voila, you've got your return value!
+
+
+[[Messages|Messages]]
