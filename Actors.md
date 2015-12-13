@@ -1,3 +1,5 @@
+Declaration
+---------------------
 Actors are the main (but not the only) consumers and producers of the messages in **kino**. Actor's implementation class declares one or more methods, each of which is responsible for processing one specific message:
 
 ```csharp
