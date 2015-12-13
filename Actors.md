@@ -6,13 +6,13 @@ Actors are the main (but not the only) consumers and producers of the messages i
 public class MyMessageProcessor : Actor
 {
     [MessageHandlerDefinition(typeof (MyMessage))]
-    private async Task<IActorResult> MyMessageHandler(IMessage message)
+    public async Task<IActorResult> MyMessageHandler(IMessage message)
     {
         // method body
     }
     
     [MessageHandlerDefinition(typeof (OtherMessage))]
-    private Task<IActorResult> OtherMessageHandler(IMessage message)
+    public Task<IActorResult> OtherMessageHandler(IMessage message)
     {
         // method body
     }
