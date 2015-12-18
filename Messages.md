@@ -6,7 +6,7 @@ Payload in **kino** is transferred wrapped into a message. Declaring a message a
  
 public class MyMessage : Payload
 {
-    private static readonly byte[] MessageIdentity = "MYNAMESPACE.MYMESSAGE".GetBytes();
+    private static readonly byte[] MessageIdentity = "NAMESPACE.MYMESSAGE".GetBytes();
     private static readonly byte[] MessageVersion = "1.0".GetBytes();
  
 
