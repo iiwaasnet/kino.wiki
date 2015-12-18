@@ -112,4 +112,4 @@ public class MyMessageProcessor : Actor
 ```
 
 
-[[MessageHub|MessageHub]]
+[[ActorHost|ActorHost]]
