@@ -8,7 +8,7 @@ But what if the functionality we would like to expose is too small for a stand-a
 just some parts of existing service?  At some point we might find ourselves managing dozens of new services, URLs and a lot of network configurations.
 This still might be a proper design choice, but let's try something else...
 
-**Kino** - is an *[Actor] (https://en.wikipedia.org/wiki/Actor_model)-like* framework for implementing and hosting components,
+**Kino** is an *[Actor] (https://en.wikipedia.org/wiki/Actor_model)-like* framework for implementing and hosting components,
 accessible over the network. In other words, **kino** allows to build *networks* of components.
 Although, the framework does not implement classical Actor Model, we will still call our components as actors.
 
