@@ -11,6 +11,22 @@ NetMQ provides different types of sockets, which might have an **Identity** set 
 technical detail for understanding the message routing. So, if we know the socket Identity of a MessageRouter or ActorHost or any other component, we can send a message to it. 
 
 
+Routing Mechanics
+--------------------------------------
+
+In order the MessageRouter to be able to route any message in the network, it must know:
+ 1. all message types each of all locally connected ActorHosts or MessageHubs can process;
+ 2. all message types each of all remotely connected MessageRouters can process. 
+
+First is achieved by ActorHost sending a *RegisterInternalMessageRouteMessage* to MessageRouter, to which it is connected, every time an actor is assigned to ActorHost.
+For each pair of *MessageIdentifier-MessageHandler* from *ActorHandlerMap*, it takes MessageIdentifier and replaces the reference to the handler function (MessageHandler) with its socket *Identity*.
+Based on the information from this message, MessageRouter builds its *InternalRoutingTable*, collection of pairs *MessageIdentifier-SocketIdentity*.
+
+Now, MessageRouter is taking a step further and for each pair of *MessageIdentifier-SocketIdentity* from *InternalRoutingTable* it replaces *SocketIdentifier* of ActorHost with its own **external** *SocketIdentifier*.
+These mappings are then sent with *RegisterExternalMessageRouteMessage* to all other routers in the **kino** network. Upon receive, routing information is added to *ExternalRoutingTable* of each MessageRouter.
+
+This is how message routes are distributed across all the nodes.
+
 Routing Rules
 -------------------------------------
 
