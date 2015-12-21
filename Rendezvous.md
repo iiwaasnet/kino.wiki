@@ -6,9 +6,20 @@ Following are the responsibilities of the Rendezvous service:
  * broadcast *Ping* message used for health monitoring
  * broadcast *Pong* responses from the connected nodes
 
- Design Considerations
- ---------------------------------------------------
+Design Considerations
+---------------------------------------------------
 One of the [Gossip protocols](https://en.wikipedia.org/wiki/Gossip_protocol) could be used for both heartbeating and message routes information sharing.
 Nevertheless, it is more complicated and difficult to implement in a reliably way. **Currently**, the decision was made in favor of a central well-known registration and heartbeating service.
 Rendezvous service is installed on the cluster of the servers, where the *leader* is elected based on the [consensus](http://www.xtreemfs.org/publications/flease_paper_ipdps.pdf).
 At any point in time only the leader can send messages to other members of the network.
+
+Operation
+---------------------------------------------
+As soon as service starts, it tries to connect to other members of the cluster and elect a leader.
+If instance becomes the leader, it starts sending *Ping* messages, broadcast *Pong*  responses and message routes configuration changes to all members of the network.
+Other instances of Rendezvous service stays in passive mode. **kino** nodes randomly connect to any of the configured Rendezvous service instances.
+If a node connects to a passive instance and sends it a message, Rendezvous service will respond with *RendezvousNotLeaderMessage* including the URI of the current leader.
+The node should then re-connect to the URI of the leader.
+
+If the whole Rendezvous cluster is unavailable, **kino** network will still operate, except that message routes updates will not be propagated until it is available again.
+As soon as the cluster is online, for the **kino** nodes, which went online during Rendezvous downtime, their routing information will be shared among all members of the network.
