@@ -83,4 +83,44 @@ if(Unsafe.Equals(messageIdentifier.Identity, message.Identity
 
 ```
 
+Message Wire Format
+-----------------------------------------------
+
+    FRAME				CONTENT							        DESCRIPTION
+    (of n total frames)	
+    =====================================================================================
+    0					Sender socket ID				        ID of the sending socket
+    1					[0]                                     Empty frame
+    ..
+                        .... more ......
+                        ROUTER URI
+                        ROUTER ID                               Message routing
+    ..
+                        .... more ......
+                        Callback Version
+                        Callback Message ID                     Callbacks
+    ..
+    n-14				Message Routing Entries Count           Number of message route entries
+                                                                ROUTER socket IDs and URIs added by every ROUTER, forwarding the message
+                                                                Each entry takes 2 frames: 1 - URI, 2 - socket ID
+    n-13				Routing Start Frame Offset              Offset of the first message route frame
+    n-12                TraceOptions                            Type of tracing to record for the message
+    n-11				Version							        Message version
+    n-10			    Message ID						        Message ID, which is used to find the Worker
+    n-9					Receiver ID						        ID of the receiver of the message. Empty frame, for the non-specific receiver
+    n-8					Distribution pattern			        One of the following distribution patterns {Unicast, Broadcast}
+    n-7					Correlation ID					        Unique identifier, copied on to spawned all messages from the initial one
+
+    n-6                 Callback Version                        Version of the Callback Message
+    n-5					Callback Message ID			            Message ID, which designates and of the flow.
+
+    n-6                 Callback Entries Count                  Number of callback entries:
+                                                                Frames: 1 - Callback Message ID, 2 - Callback Version
+    n-5                 Callback Start Frame Offset             Offset of the first callback messages frames
+    n-4					Callback Receiver ID			        Value from this field will be copied to Receiver ID when Message ID becomes equal to Callback Message ID
+
+    n-3					TTL								        Message Time-to-Live in msec.
+    n-2					[0]                                     Empty frame
+    n-1					Body							        Message content
+
 [[Actors|Actors]]
