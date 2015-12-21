@@ -15,7 +15,7 @@ At any point in time only the leader can send messages to other members of the n
 
 Operation
 ---------------------------------------------
-As soon as service starts, it tries to connect to other members of the cluster and elect a leader.
+As soon as the service starts, it tries to connect to other members of the cluster and elect a leader.
 If instance becomes the leader, it starts sending *Ping* messages, broadcast *Pong*  responses and message routes configuration changes to all members of the network.
 Other instances of Rendezvous service stays in passive mode. **kino** nodes randomly connect to any of the configured Rendezvous service instances.
 If a node connects to a passive instance and sends it a message, Rendezvous service will respond with *RendezvousNotLeaderMessage* including the URI of the current leader.
