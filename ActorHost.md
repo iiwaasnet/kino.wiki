@@ -2,7 +2,7 @@ ActorHost is responsible for passing incoming messages to actors for processing 
 In order for an actor to start processing messages, it should be assigned to an ActorHost. This is done with the help of *ActorHostManager*:
 
 ```csharp
-// Create Composer instance
+// Create Composer instance, which will build other kino components
 Composer composer = new Composer();
 
 // Resolve required dependencies
