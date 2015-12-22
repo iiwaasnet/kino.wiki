@@ -2,7 +2,14 @@ ActorHost is responsible for passing incoming messages to actors for processing 
 In order for an actor to start processing messages, it should be assigned to an ActorHost. This is done with the help of *ActorHostManager*:
 
 ```csharp
-IActorHostManager actorHostManager = new ActorHostManager(...);
+// Create Composer instance
+Composer composer = new Composer();
+
+// Resolve required dependencies
+RouterConfiguration routerConfiguration = ...
+// Create an instance of your logger, which implements ILogger interface
+ILogger logger = new MyLogger();
+IActorHostManager actorHostManager = composer.BuildActorHostManager(routerConfiguration, logger);
 IActor actor = new MyActor();
 actorHostManager.AssignActor(actor);
 ```
