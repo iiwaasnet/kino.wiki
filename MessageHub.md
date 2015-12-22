@@ -3,8 +3,16 @@ MessageHub is an entry point for a message into a **kino** network. You can use 
 IPayload payload = message.GetPayload<MyMessage>();
 IMessage message = Message.CreateFlowStartMessage(payload);
 
-// Get reference to an instance of the MessageHub, use your favorite DI library, etc.
-IMessagHub messageHub = CreateMessageHub();
+// Create Composer instance, which will build other kino components
+var composer = new Composer();
+
+// Resolve required dependencies
+MessageHubConfiguration messageHubConfiguration = ...
+// Create an instance of your logger, which implements ILogger interface
+ILogger logger = new MyLogger();
+
+// New instance is created every time BuildMessageHub() is called.
+IMessagHub messageHub = composer.BuildMessageHub(messageHubConfiguration, logger);
 messageHub.SendOneWay(message);
 ```
 
