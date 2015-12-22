@@ -23,5 +23,5 @@ var routerConfiguration = new RouterConfiguration
             ScaleOutAddress = new SocketEndpoint(new Uri("tcp://192.168.0.2:5201"), SocketIdentifier.CreateIdentity())
         }
 ```
-In most cases, for performance reasons internal socket would connect with INPROC protocol. External socket should connect with TCP protocol to other members of the network.
-If ConnectionEstablishWaitTime is not set, then default value of 200 msec will be used.
+In most cases, for performance reasons internal socket would connect with *INPROC* protocol. External socket should connect with *TCP* protocol to other members of the network.
+If *ConnectionEstablishWaitTime* is not set, then default value of 200 msec will be used.
