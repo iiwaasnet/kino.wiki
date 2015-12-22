@@ -9,7 +9,8 @@ Composer composer = new Composer();
 RouterConfiguration routerConfiguration = ...
 // Create an instance of your logger, which implements ILogger interface
 ILogger logger = new MyLogger();
-IActorHostManager actorHostManager = composer.BuildActorHostManager(routerConfiguration, logger);
+IActorHostManager actorHostManager = composer.BuildActorHostManager(routerConfiguration, 
+                                                                    logger);
 IActor actor = new MyActor();
 actorHostManager.AssignActor(actor);
 ```
