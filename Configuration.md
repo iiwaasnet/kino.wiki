@@ -1,4 +1,4 @@
-MessageRouter
+RouterConfiguration
 -----------------------------------------------------
 
 ```csharp
