@@ -61,7 +61,7 @@ Usage
 The sample code below shows how the instance MessageRouter could be constructed:
 ``` csharp
 // Create Composer instance, which will build other kino components
-var componentResolver = new Composer();
+var composer = new Composer();
 
 // Resolve required dependencies
 RouterConfiguration routerConfiguration = ...
@@ -71,7 +71,7 @@ IEnumerable<RendezvousEndpoint> rendezvousEndpoints = ...
 ILogger logger = new MyLogger();
 
 // New instance is created every time BuildMessageRouter() is called.
-IMessageRouter messageRouter = componentResolver.BuildMessageRouter(routerConfiguration,
+IMessageRouter messageRouter = composer.BuildMessageRouter(routerConfiguration,
                                                           clusterMembershipConfiguration,
                                                           rendezvousEndpoints,
                                                           logger);
