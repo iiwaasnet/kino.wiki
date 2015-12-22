@@ -55,4 +55,31 @@ Routing Rules
         IF no local ActorHosts AND MessageHubs AND remote MessageRouters exist
             log unhandled message
 
+Usage
+----------------------------------------------
+
+The sample code below shows how the instance MessageRouter could be constructed:
+``` csharp
+// Create Composer instance, which will build other kino components
+var componentResolver = new Composer();
+
+// Resolve required dependencies
+RouterConfiguration RouterConfiguration = ...
+ClusterMembershipConfiguration = ...
+IEnumerable<RendezvousEndpoint> rendezvousEndpoints = ...
+// Create an instance of your logger, which implements ILogger interface
+ILogger logger = new MyLogger();
+
+// New instance is created every time BuildMessageRouter() is called.
+IMessageRouter messageRouter = componentResolver.BuildMessageRouter(routerConfiguration,
+                                                          clusterMembershipConfiguration,
+                                                          rendezvousEndpoints,
+                                                          logger);
+
+// Start message processing                                                          
+messageRouter.Start();
+```
+Please, notice, that MessageRouter should be started in your application code before any other **kino** component.
+
+
 [[Rendezvous|Rendezvous]]
