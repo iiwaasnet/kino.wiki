@@ -32,8 +32,16 @@ Defining the callback point with ResultMessage, we tell framework to send this m
 IMessage request = Message.CreateFlowStartMessage(new StartMessage());
 ICallbackPoint callbackPoint = CallbackPoint.Create<ResultMessage>();
 
-// Get reference to an instance of the MessageHub, use your favorite DI library, etc.
-IMessagHub messageHub = CreateMessageHub();
+// Create Composer instance, which will build other kino components
+var composer = new Composer();
+
+// Resolve required dependencies
+MessageHubConfiguration messageHubConfiguration = ...
+// Create an instance of your logger, which implements ILogger interface
+ILogger logger = new MyLogger();
+
+// New instance is created every time BuildMessageHub() is called.
+IMessagHub messageHub = composer.BuildMessageHub(messageHubConfiguration, logger);
 
 using(IPromise promise = messageHub.EnqueueRequest(request, callbackPoint))
 {
