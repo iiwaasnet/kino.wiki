@@ -23,3 +23,26 @@ The node should then re-connect to the URI of the leader.
 
 If the whole Rendezvous cluster is unavailable, **kino** network will still operate, except that message routes updates will not be propagated until it is available again.
 As soon as the cluster is up and running, for the **kino** nodes, which went online during Rendezvous downtime, their routing information will be shared among all members of the network.
+
+Usage
+-------------------------------------
+Rendezvous is implemented as a Windows Service. You may use the following code within Main() function of your Console application to wire it up and start:
+``` csharp
+private static void Main(string[] args)
+{
+	// Resolve required dependencies
+	LeaseConfiguration leaseConfiguration = ....
+	SocketConfiguration socketConfiguration = ...
+	RendezvousConfiguration rendezvousConfiguration = ...
+	ApplicationConfiguration applicationConfiguration = ...
+	ILogger logger = ...
+
+	// Instantiate and start Rendezvous service
+	new ServiceHost(leaseConfiguration, 
+					socketConfiguration,
+					rendezvousConfiguration,
+					applicationConfiguration,
+					logger)
+		.Run();
+}
+```
