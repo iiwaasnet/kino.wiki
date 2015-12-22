@@ -19,6 +19,6 @@ Message Processing
 For each incoming message, ActorHost looks up its *ActorHandlerMap* by message type to find registered handler function.
 If handler is not found (which should not really happen), the message is not processed and just dies. Otherwise, the message handler function is executed.
 Depending on whether the handler returns result synchronously or asynchronously, the response message is sent immediately or *Task* is added into ActorHosts's
-completion queue. Unhandled exceptions from handler function are converted into **ExceptionMessage** and sent as the result.
+completion queue. Unhandled exceptions from handler function are converted into *ExceptionMessage* and sent as the result.
 
 [[MessageHub|MessageHub]]
