@@ -22,4 +22,4 @@ If a node connects to a passive instance and sends it a message, Rendezvous serv
 The node should then re-connect to the URI of the leader.
 
 If the whole Rendezvous cluster is unavailable, **kino** network will still operate, except that message routes updates will not be propagated until it is available again.
-As soon as the cluster is online, for the **kino** nodes, which went online during Rendezvous downtime, their routing information will be shared among all members of the network.
+As soon as the cluster is up and running, for the **kino** nodes, which went online during Rendezvous downtime, their routing information will be shared among all members of the network.
