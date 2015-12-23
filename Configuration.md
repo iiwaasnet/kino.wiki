@@ -18,7 +18,8 @@ public class RouterConfiguration
 }
 ```
 
-Sample configuration:
+Configuration sample:
+
 ```csharp
 var routerConfiguration = new RouterConfiguration
         {
