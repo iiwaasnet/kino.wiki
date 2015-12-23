@@ -76,7 +76,7 @@ public class MessageHubConfiguration
 }
 ```
 
-*RouterUri* should be set to the same value as *RouterConfiguration.RouterAddress*. In most cases, communication will be over INPORC protocol.
+*RouterUri* should be set to the same value as *RouterConfiguration.RouterAddress*. In most cases, communication will be over *INPROC* protocol.
 
 SocketConfiguration
 --------------------------------------
