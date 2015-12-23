@@ -4,13 +4,13 @@ RouterConfiguration
 ```csharp
 public class RouterConfiguration
 {
-    // Internal MessageRouter socket address
+    // Internal MessageRouter socket address. Used to connect local ActorHosts and MessageHubs.
     public SocketEndpoint RouterAddress { get; set; }
 
-    // External MessageRouter socket address
+    // External MessageRouter socket address. Used to connect MessageRouters on other nodes.
     public SocketEndpoint ScaleOutAddress { get; set; }
 
-    // Wait time between MessageRouter establishes connection to another node and starts forwarding messages to it
+    // Wait time between MessageRouter establishes connection to another node and starts forwarding messages to it.
     public TimeSpan ConnectionEstablishWaitTime { get; set; }
 }
 ```
@@ -19,9 +19,49 @@ Sample configuration:
 ```csharp
 var routerConfiguration = new RouterConfiguration
         {
-            RouterAddress = new SocketEndpoint(new Uri("inproc://router"), SocketIdentifier.CreateIdentity()),
-            ScaleOutAddress = new SocketEndpoint(new Uri("tcp://192.168.0.2:5201"), SocketIdentifier.CreateIdentity())
+            RouterAddress = new SocketEndpoint("inproc://router"),
+            ScaleOutAddress = new SocketEndpoint("tcp://192.168.0.2:5201")
         }
 ```
 In most cases, for performance reasons internal socket would connect with *INPROC* protocol. External socket should connect with *TCP* protocol to other members of the network.
 If *ConnectionEstablishWaitTime* is not set, then default value of 200 msec will be used.
+
+
+ClusterMembershipConfiguration
+---------------------------------------
+```csharp
+public class ClusterMembershipConfiguration
+{
+	// Max timeout of Ping messages, after which the node will do a failover switch to next Rendezvous instance.
+	public TimeSpan PingSilenceBeforeRendezvousFailover { get; set; }
+	
+	// Max timeout of Pong message from a node, after which other nodes will remove it from their ExternalRoutingTable.
+	public TimeSpan PongSilenceBeforeRouteDeletion { get; set; }
+	
+	// True, if MessageRouter will not use Rendezvous discovery and will not connect to other nodes.	
+	public bool RunAsStandalone { get; set; }
+}
+```
+
+Both *PingSilenceBeforeRendezvousFailover* and *PongSilenceBeforeRouteDeletion* should be at least two times longer than the *PingInterval* defined in *RendezvousConfiguration*.
+
+
+RendezvousEndpoint
+--------------------------------------
+```csharp
+public class RendezvousEndpoint : IEquatable<RendezvousEndpoint>
+{
+	public RendezvousEndpoint(string unicastUri, string broadcastUri)
+		: this(new Uri(unicastUri), new Uri(broadcastUri))
+	{
+	}
+
+	// Rendezvous broadcast socket address. Used to receive messages from Rendezvous.
+	public Uri BroadcastUri { get; }
+
+	// Rendezvous broadcast socket address. Used to send messages to Rendezvous.
+	public Uri UnicastUri { get; }
+}
+```
+
+Your application should have configuration for all Rendezvous instances, which build up the cluster.
