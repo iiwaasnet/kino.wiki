@@ -65,3 +65,32 @@ public class RendezvousEndpoint : IEquatable<RendezvousEndpoint>
 ```
 
 Your application should have configuration for all Rendezvous instances, which build up the cluster.
+
+MessageHubConfiguration
+----------------------------------------
+```csharp
+public class MessageHubConfiguration
+{
+	// Internal MessageRouter socket address.
+	public Uri RouterUri { get; set; }
+}
+```
+
+*RouterUri* should be set to the same value as *RouterConfiguration.RouterAddress*. In most cases, communication will be over INPORC protocol.
+
+SocketConfiguration
+--------------------------------------
+NetMQ-specific settings. For more details on configuration, please, check [API Reference](http://api.zeromq.org/4-0:zmq-setsockopt).
+```csharp
+public class SocketConfiguration
+{
+	// The linger period determines how long pending messages which have yet to be sent to a peer shall linger in memory after a socket is closed.
+	public TimeSpan Linger { get; set; }
+	
+	// The high water mark is a hard limit on the maximum number of outstanding messages NetMQ shall queue in memory.
+	public int SendingHighWatermark { get; set; }
+	
+	// The high water mark is a hard limit on the maximum number of outstanding messages NetMQ shall queue in memory.
+	public int ReceivingHighWatermark { get; set; }
+}
+```
