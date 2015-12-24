@@ -31,17 +31,13 @@ Rendezvous is implemented as a Windows Service. You may use the following code w
 private static void Main(string[] args)
 {
     // Resolve required dependencies
-    LeaseConfiguration leaseConfiguration = ....
-    SocketConfiguration socketConfiguration = ...
-    RendezvousConfiguration rendezvousConfiguration = ...
-    ApplicationConfiguration applicationConfiguration = ...
+    SocketConfiguration socketConfiguration = new SocketConfiguration {...};
+    ApplicationConfiguration applicationConfiguration = new ApplicationConfiguration {...};
     // Create an instance of your logger, which implements ILogger interface
     ILogger logger = new MyLogger();
 
     // Instantiate and start Rendezvous service
-    new ServiceHost(leaseConfiguration, 
-                    socketConfiguration,
-                    rendezvousConfiguration,
+    new ServiceHost(socketConfiguration,
                     applicationConfiguration,
                     logger)
         .Run();
