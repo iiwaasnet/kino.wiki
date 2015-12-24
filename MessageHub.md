@@ -7,7 +7,7 @@ IMessage message = Message.CreateFlowStartMessage(payload);
 var composer = new Composer();
 
 // Resolve required dependencies
-MessageHubConfiguration messageHubConfiguration = ...
+MessageHubConfiguration messageHubConfiguration = new MessageHubConfiguration {...};
 // Create an instance of your logger, which implements ILogger interface
 ILogger logger = new MyLogger();
 
@@ -36,7 +36,7 @@ ICallbackPoint callbackPoint = CallbackPoint.Create<ResultMessage>();
 var composer = new Composer();
 
 // Resolve required dependencies
-MessageHubConfiguration messageHubConfiguration = ...
+MessageHubConfiguration messageHubConfiguration = new MessageHubConfiguration {...};
 // Create an instance of your logger, which implements ILogger interface
 ILogger logger = new MyLogger();
 
