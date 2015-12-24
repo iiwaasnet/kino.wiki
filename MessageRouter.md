@@ -64,9 +64,9 @@ The sample code below shows how the instance MessageRouter could be constructed:
 var composer = new Composer();
 
 // Resolve required dependencies
-RouterConfiguration routerConfiguration = ...
-ClusterMembershipConfiguration clusterMembershipConfiguration = ...
-IEnumerable<RendezvousEndpoint> rendezvousEndpoints = ...
+RouterConfiguration routerConfiguration = new RouterConfiguration {...};
+ClusterMembershipConfiguration clusterMembershipConfiguration = new ClusterMembershipConfiguration {...};
+IEnumerable<RendezvousEndpoint> rendezvousEndpoints = new []{new RendezvousEndpoint{...}, ...};
 // Create an instance of your logger, which implements ILogger interface
 ILogger logger = new MyLogger();
 
