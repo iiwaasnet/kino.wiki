@@ -6,7 +6,7 @@ In order for an actor to start processing messages, it should be assigned to an 
 Composer composer = new Composer();
 
 // Resolve required dependencies
-RouterConfiguration routerConfiguration = ...
+RouterConfiguration routerConfiguration = new RouterConfiguration {...};
 // Create an instance of your logger, which implements ILogger interface
 ILogger logger = new MyLogger();
 IActorHostManager actorHostManager = composer.BuildActorHostManager(routerConfiguration, 
