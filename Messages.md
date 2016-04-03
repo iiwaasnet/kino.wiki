@@ -46,10 +46,13 @@ public abstract class Payload : IPayload
 }
 ```
 
-Distribution pattern
+Distribution patterns
 ------------------------------------------
 
-Messages can be sent as unicast or broadcast. In first case, message is forwarded only to the first found actor, which is able to process it.
+Messages can be sent as *unicast*, *broadcast* or *directly* to a specific node (MessageRouter).
+
+In first case, message is forwarded only to the first found actor, which is able to process it.
+
 In case of broadcasting, message is sent to all actors, registered within the network:
 
 ```csharp
@@ -62,6 +65,21 @@ If message is created as the first (start) message of the *flow*, a new unique *
 IMessage message = Message.CreateFlowStartMessage(new MyMessage());
 ```
 Every other message, which will be created during the flow, will automatically get the same CorrelationId assigned. This is the responsibility of the framework.
+
+
+You can as well send a message to the specific node, i.e. MessageRouter. 
+Let's assume you've got the SocketIdentifier of the target node and assigned it to *receiverIdentity* variable
+(for instance, by analyzing the *KnownMessageRoutesMessage* received as a response to *RequestKnownMessageRoutesMessage*).
+Then the code which accomplishes the task may look like this:
+
+```csharp
+IMessage message = Message.CreateFlowStartMessage(new MyMessage());
+message.SetReceiverNode(receiverIdentity);
+// Now, send the message
+```
+
+In this case sender's **ExternalRoutingTable** will be looked up by the value, stored in *receiverIdentity*. If it appears, that the receiver is either not registered or
+is not able to process the message, no further routing attempts will be done and the message will not be sent.
 
 Accessing the payload
 ---------------------------------------
