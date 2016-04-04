@@ -33,10 +33,29 @@ Registration could be done as well by overriding the following method of the bas
 
 One Actor class may not have more than one method, that processes specific message type, regardless of whether the message is sent unicast or broadcast.
 
-One of the basic principals in **kino** is that *unicast message* uniquely points to the functionality: if you want
-something to be executed, you send a corresponding message. Therefore, it is logical, that any actor, that registered itself as a handler for a specific message, implements the same logic.
+One of the basic principles in **kino** is that *unicast message* uniquely points to the functionality: if you want
+something to be executed, you send a corresponding message. Therefore, it is logical, that any actor that registered itself as a handler for a specific message, implements the same logic.
 
 Nevertheless, for *broadcast messages* the above mentioned restriction is not a must. For instance, in your network you may have two or more actors handling the same message and having different responsibilities. In this case, message, sent as broadcast, will be forwarded to all those actors and processed accordingly to the logic, implemented in each actor.
+
+
+Local Actors
+------------------------------
+All Actors registrations are global by default and available for the whole **kino** network. Nevertheless, you may want to process some messages only within a local node.
+Following is the way you tell *ActorHost* to keep message handler registration localy, i.e. only within *InternalRoutingTable*:
+
+```csharp
+public class LocalMessageProcessor : Actor
+{
+    // Keep Actor's registration local
+    [MessageHandlerDefinition(typeof (LocalMessage), true)]
+    public async Task<IActorResult> MyMessageHandler(IMessage message)
+    {
+        // method body
+    }
+}
+```
+
 
 Processing In and Sending Out Messages
 ------------------------------
