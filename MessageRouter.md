@@ -55,6 +55,18 @@ Routing Rules
         IF no local ActorHosts AND MessageHubs AND remote MessageRouters exist
             log unhandled message
 
+
+* Direct message:
+
+        IF message is Unicast
+            FIND remote MessageRouter, set for the message as a ReceiverNode, which can handle the message
+            IF exists
+                send message to it
+            ELSE
+                log unhandled message
+        ELSE
+            Broadcast message
+
 Usage
 ----------------------------------------------
 
