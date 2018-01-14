@@ -55,7 +55,7 @@ which should be configured on every MessageRouter connected to the same **kino**
 ![Rendezvous](https://cdn.rawgit.com/iiwaasnet/kino/master/img/Rendezvous.png)
 
 
-Rendezvous Service is that glue, which keeps all parts together: it forwards registration information from newly connected routers to all members of the network, sends PINGs and broadcasts PONGs as a part of health check process. Because of its importance, Rendezvous service is usually deployed on a *cluster* of servers, so that it can survive hardware failures. Nevertheless, even if the Rendezvous cluster dies (or stops because of deployment), **kino** network still continues to operate, except that network configuration changes will not be propagated until the cluster is online again.
+Rendezvous Service is that glue, which keeps all parts together: it forwards registration information from newly connected routers to all members of the network. Because of its importance, Rendezvous service is usually deployed on a *cluster* of servers, so that it can survive hardware failures. Nevertheless, even if the Rendezvous cluster dies (or stops because of deployment), **kino** network still continues to operate, except that network configuration changes will not be propagated until the cluster is online again.
 
 Actor's method, that was invoked by ActorHost to process incoming message, may respond with a new message. This new message will be traveling over the network until
 it reaches other actor and so on. If an actor can only create a response message, how can we create initial request message?
