@@ -55,5 +55,6 @@ using(IPromise promise = messageHub.EnqueueRequest(request, callbackPoint))
 
 If we would like to get the response back, we pass initial message and callback point to *EnqueueRequest()* method of MessageHub instance.
 *EnqueueRequest()* method returns reference to the IPromise object, which later will be resolved to the value of the callback message. Do not forget to dispose the promise object afterwards.
+Using callbacks you can as well implement back pressure, if needed.
 
 [[MessageRouter|MessageRouter]]
